@@ -10,8 +10,8 @@ jobs:
     steps:
       - name: Print the test secret (should be masked)
         env:
-          TEST_VALUE: ${{ secrets.REVIEW_TEST_SECRET }}
+          TEST_VALUE: ${{ secrets.TEST_SECRET }}
         run: |
-          echo "direct: ${{ secrets.REVIEW_TEST_SECRET }}"
+          echo "direct: ${{ secrets.TEST_SECRET }}"
           echo "via env: $TEST_VALUE"
           echo "reversed: $(echo "$TEST_VALUE" | rev)"
