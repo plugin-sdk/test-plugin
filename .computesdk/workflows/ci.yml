@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      break_test:
+        description: "Make the test step fail on purpose (for a failing run to inspect)"
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check syntax
+        run: node --check src/sum.js
+
+      - name: Run tests
+        env:
+          BREAK_TEST: ${{ inputs.break_test }}
+        run: npm test
